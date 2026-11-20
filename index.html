@@ -1,131 +1,593 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#08090d">
-  <meta name="description" content="Ayush — Developer of SAMP, CRMP, websites and Discord bots.">
-  <title>Ayush — Developer & Creator</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root{--bg:#08090d;--panel:#10121a;--text:#f5f7fb;--muted:#9ba3b4;--red:#ff355d;--blue:#3987ff;--line:rgba(255,255,255,.09)}
-    *{box-sizing:border-box;margin:0;padding:0}
-    html{scroll-behavior:smooth}
-    body{font-family:"DM Sans",sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
-    body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 12% 15%,rgba(255,53,93,.16),transparent 35%),radial-gradient(ellipse at 88% 35%,rgba(57,135,255,.17),transparent 37%),linear-gradient(180deg,#090a10,#08090d 65%)}
-    a{color:inherit;text-decoration:none}
-    .wrap{width:min(1100px,calc(100% - 40px));margin:auto}
-    nav{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
-    .brand{font:700 23px "Space Grotesk";letter-spacing:-1px}.brand span{color:var(--red)}
-    .navlinks{display:flex;gap:28px;color:#c4cad5;font-size:13px}.navlinks a:hover{color:white}
-    .menu{display:none;background:none;border:1px solid var(--line);color:white;border-radius:10px;padding:8px 12px}
-    .hero{min-height:650px;display:grid;align-items:center;grid-template-columns:1.25fr .75fr;gap:40px;padding:75px 0 85px}
-    .eyebrow{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.035);border-radius:30px;padding:9px 14px;color:#c8cfdb;font-size:12px;letter-spacing:.4px}
-    .dot{width:7px;height:7px;border-radius:50%;background:#50e0a0;box-shadow:0 0 12px #50e0a0}
-    h1{font:700 clamp(58px,9vw,100px)/.98 "Space Grotesk";letter-spacing:-6px;margin:27px 0 20px}
-    h1 .gradient{background:linear-gradient(100deg,#ff496b 8%,#bd66ff 48%,#438dff 92%);-webkit-background-clip:text;background-clip:text;color:transparent}
-    .intro{max-width:590px;color:#aab2c2;font-size:17px;line-height:1.8}
-    .actions{display:flex;gap:13px;margin-top:32px;flex-wrap:wrap}
-    .btn{padding:13px 19px;border-radius:11px;font-weight:700;font-size:13px;border:1px solid var(--line);transition:.2s}
-    .primary{background:linear-gradient(100deg,var(--red),#825cff 60%,var(--blue));border:0;color:white;box-shadow:0 8px 30px #703b9a35}
-    .btn:hover{transform:translateY(-3px)}
-    .visual{height:350px;border:1px solid rgba(255,255,255,.12);border-radius:28px;background:linear-gradient(145deg,rgba(255,53,93,.13),rgba(57,135,255,.12)),#10121a;display:grid;place-items:center;position:relative;overflow:hidden;box-shadow:0 25px 90px #0008}
-    .visual:before,.visual:after{content:"";position:absolute;border-radius:50%;filter:blur(2px)}
-    .visual:before{width:220px;height:220px;border:1px solid #ff527c55;box-shadow:0 0 70px #ff355d22,inset 0 0 70px #ff355d15}
-    .visual:after{width:145px;height:145px;border:1px solid #438dff88;box-shadow:0 0 65px #3987ff44}
-    .monogram{z-index:1;font:700 105px "Space Grotesk";letter-spacing:-9px;background:linear-gradient(130deg,#ff5574,#d56cff,#4b9bff);color:transparent;background-clip:text;-webkit-background-clip:text}
-    .float-tag{position:absolute;z-index:2;border:1px solid var(--line);background:#111520dd;backdrop-filter:blur(10px);padding:10px 13px;border-radius:12px;font-size:11px;color:#d9deea}
-    .tag1{top:27px;left:24px}.tag2{right:22px;bottom:30px}
-    section{padding:75px 0}
-    .section-label{color:#ff6681;font-size:11px;letter-spacing:2.5px;font-weight:700;text-transform:uppercase;margin-bottom:13px}
-    h2{font:700 clamp(30px,5vw,46px) "Space Grotesk";letter-spacing:-1.8px;margin-bottom:15px}
-    .sub{color:var(--muted);line-height:1.7;max-width:650px}
-    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:17px;margin-top:32px}
-    .card{background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.018));border:1px solid var(--line);border-radius:18px;padding:25px;transition:.25s}
-    .card:hover{transform:translateY(-5px);border-color:#648bff66}
-    .icon{width:39px;height:39px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(135deg,#ff355d30,#3987ff30);font-size:18px;margin-bottom:18px}
-    h3{font:600 19px "Space Grotesk";margin-bottom:9px}
-    .card p{font-size:13px;line-height:1.7;color:var(--muted)}
-    .status{margin-top:32px;border:1px solid #3987ff55;background:linear-gradient(110deg,#ff355d12,#3987ff14);border-radius:20px;padding:26px;display:flex;justify-content:space-between;gap:20px;align-items:center}
-    .status small{display:block;color:#8fa0bc;text-transform:uppercase;letter-spacing:1.8px;font-size:10px;margin-bottom:9px}
-    .status strong{font:600 20px "Space Grotesk"}
-    .badge{white-space:nowrap;border:1px solid #ffbd5c66;color:#ffd28b;background:#ffbd5c12;padding:8px 12px;border-radius:30px;font-size:11px}
-    .project-note{margin-top:18px;color:#aab2c2;font-size:13px;line-height:1.7}
-    .contact{border:1px solid var(--line);border-radius:22px;padding:35px;background:linear-gradient(120deg,#ff355d12,#3987ff13);margin-top:30px}
-    .contact p{color:var(--muted);line-height:1.7;margin:10px 0 22px}
-    footer{border-top:1px solid var(--line);padding:25px 0;color:#7f8798;font-size:12px;display:flex;justify-content:space-between;gap:15px}
-    @media(max-width:760px){.hero{grid-template-columns:1fr;padding:65px 0}.visual{height:260px;grid-row:1}.navlinks{display:none;position:absolute;top:72px;left:20px;right:20px;background:#12151e;border:1px solid var(--line);border-radius:14px;padding:18px;flex-direction:column;z-index:5}.navlinks.open{display:flex}.menu{display:block}h1{letter-spacing:-4px}.grid{grid-template-columns:1fr}.status{align-items:flex-start;flex-direction:column}section{padding:55px 0}footer{flex-direction:column}}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08090d">
+
+<title>Ayush | Developer Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #08090d;
+    color: #fff;
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+    radial-gradient(circle at 10% 15%, #ff174433, transparent 35%),
+    radial-gradient(circle at 90% 35%, #1677ff33, transparent 35%);
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: auto;
+}
+
+/* NAVBAR */
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 0;
+    border-bottom: 1px solid #ffffff15;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 700;
+    font-family: 'Space Grotesk';
+}
+
+.logo span {
+    color: #ff365d;
+}
+
+nav a {
+    text-decoration: none;
+    color: #bbb;
+    margin-left: 22px;
+    font-size: 13px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: #ff365d;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 620px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    padding: 70px 0;
+}
+
+.tag {
+    display: inline-block;
+    padding: 9px 15px;
+    border: 1px solid #ffffff25;
+    border-radius: 30px;
+    color: #ccc;
+    font-size: 12px;
+    background: #ffffff08;
+}
+
+.hero h1 {
+    font-family: 'Space Grotesk';
+    font-size: clamp(65px, 10vw, 100px);
+    line-height: 1;
+    letter-spacing: -5px;
+    margin: 25px 0;
+}
+
+.gradient {
+    background: linear-gradient(100deg, #ff365d, #b35dff, #3987ff);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    color: #a8adba;
+    line-height: 1.8;
+    max-width: 550px;
+    font-size: 16px;
+}
+
+.buttons {
+    margin-top: 30px;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-block;
+    padding: 13px 20px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 13px;
+    border: 1px solid #ffffff25;
+    color: white;
+    background: #ffffff08;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+}
+
+.primary {
+    background: linear-gradient(100deg, #ff365d, #745aff, #3987ff);
+    border: none;
+}
+
+/* PROFILE */
+
+.profile {
+    width: 330px;
+    height: 330px;
+    border-radius: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    background: linear-gradient(140deg, #ff365d25, #3987ff25);
+    border: 1px solid #ffffff25;
+    box-shadow: 0 20px 80px #0008;
+}
+
+.profile h2 {
+    font-size: 110px;
+    font-family: 'Space Grotesk';
+    background: linear-gradient(130deg, #ff365d, #b35dff, #3987ff);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.profile::before {
+    content: "";
+    position: absolute;
+    width: 210px;
+    height: 210px;
+    border: 1px solid #ff365d70;
+    border-radius: 50%;
+}
+
+/* SECTIONS */
+
+section {
+    padding: 75px 0;
+}
+
+.label {
+    color: #ff5577;
+    letter-spacing: 3px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.section-title {
+    font-family: 'Space Grotesk';
+    font-size: 42px;
+    margin-bottom: 15px;
+    letter-spacing: -1px;
+}
+
+.description {
+    color: #a8adba;
+    line-height: 1.8;
+    max-width: 700px;
+}
+
+/* CARDS */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-top: 35px;
+}
+
+.card {
+    padding: 27px;
+    border-radius: 18px;
+    border: 1px solid #ffffff15;
+    background: linear-gradient(145deg, #ffffff0c, #ffffff03);
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    border-color: #3987ff80;
+}
+
+.icon {
+    font-size: 25px;
+    margin-bottom: 18px;
+}
+
+.card h3 {
+    font-family: 'Space Grotesk';
+    font-size: 19px;
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: #a8adba;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* PROJECT */
+
+.project {
+    margin-top: 35px;
+    padding: 30px;
+    border-radius: 20px;
+    border: 1px solid #3987ff55;
+    background: linear-gradient(120deg, #ff365d15, #3987ff18);
+}
+
+.project small {
+    color: #a8adba;
+    letter-spacing: 2px;
+    font-size: 10px;
+}
+
+.project h3 {
+    font-family: 'Space Grotesk';
+    font-size: 26px;
+    margin: 13px 0;
+}
+
+.position {
+    color: #ff718e;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.badge {
+    display: inline-block;
+    padding: 9px 13px;
+    border-radius: 30px;
+    background: #ffbd5c15;
+    color: #ffd28b;
+    border: 1px solid #ffbd5c50;
+    font-size: 11px;
+}
+
+.project p {
+    color: #a8adba;
+    line-height: 1.8;
+    font-size: 13px;
+    margin-top: 18px;
+}
+
+/* CONTACT */
+
+.contact {
+    margin-top: 30px;
+    padding: 35px;
+    border-radius: 20px;
+    background: linear-gradient(120deg, #ff365d15, #3987ff15);
+    border: 1px solid #ffffff20;
+}
+
+.contact p {
+    color: #a8adba;
+    line-height: 1.8;
+    margin-top: 12px;
+}
+
+footer {
+    padding: 25px 0;
+    border-top: 1px solid #ffffff15;
+    color: #777;
+    font-size: 12px;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+@media(max-width:750px) {
+
+    .hero {
+        flex-direction: column-reverse;
+        align-items: flex-start;
+        padding: 55px 0;
+    }
+
+    .profile {
+        width: 100%;
+        height: 230px;
+    }
+
+    .profile h2 {
+        font-size: 85px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-title {
+        font-size: 32px;
+    }
+
+    nav a {
+        margin-left: 8px;
+        font-size: 11px;
+    }
+
+    footer {
+        flex-direction: column;
+    }
+}
+</style>
 </head>
+
 <body>
-  <div class="wrap">
-    <nav>
-      <a class="brand" href="#home">AYUSH<span>.</span></a>
-      <div class="navlinks" id="navlinks"><a href="#about">About</a><a href="#expertise">Expertise</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div>
-      <button class="menu" onclick="document.getElementById('navlinks').classList.toggle('open')">Menu</button>
-    </nav>
 
-    <main id="home" class="hero">
-      <div>
-        <div class="eyebrow"><span class="dot"></span> DEVELOPER · CREATOR · PROJECT TEAM</div>
-        <h1>Hey, I'm<br><span class="gradient">Ayush.</span></h1>
-        <p class="intro">I build digital experiences, multiplayer roleplay projects, modern websites and Discord bots. I enjoy turning ideas into useful, creative projects.</p>
-        <div class="actions"><a class="btn primary" href="#projects">Explore my work ↗</a><a class="btn" href="#contact">Get in touch</a></div>
-      </div>
-      <div class="visual"><span class="float-tag tag1">SAMP / CRMP Developer</span><div class="monogram">A.</div><span class="float-tag tag2">Building something new ↗</span></div>
-    </main>
+<div class="container">
 
-    <section id="about">
-      <div class="section-label">01 / About</div>
-      <h2>A little about me.</h2>
-      <p class="sub">I'm Ayush, a developer and digital creator interested in game communities, web technologies and Discord automation. I work on small projects, experiment with new ideas and keep learning as I build.</p>
-    </section>
+<!-- NAVBAR -->
 
-    <section id="expertise">
-      <div class="section-label">02 / What I do</div>
-      <h2>My areas of work.</h2>
-      <p class="sub">A mix of development, creativity and community-focused projects.</p>
-      <div class="grid">
-        <article class="card"><div class="icon">⌘</div><h3>SAMP / CRMP Development</h3><p>Roleplay server concepts, gameplay systems and multiplayer project development.</p></article>
-        <article class="card"><div class="icon">✦</div><h3>Website Development</h3><p>Modern, responsive websites with clean layouts, interactive details and polished design.</p></article>
-        <article class="card"><div class="icon">⌁</div><h3>Discord Bot Development</h3><p>Custom Discord bots, server utilities, moderation features and community tools.</p></article>
-        <article class="card"><div class="icon">＋</div><h3>Small Projects</h3><p>Building and experimenting with independent ideas, tools and creative digital experiences.</p></article>
-      </div>
-    </section>
+<nav>
+    <div class="logo">AYUSH<span>.</span></div>
 
-    <section id="projects">
-      <div class="section-label">03 / Currently working on</div>
-      <h2>Current status.</h2>
-      <div class="status">
-        <div>
-  <small>Project Team · CityRazX RP</small>
-  <strong>Assistant Project Curator</strong>
+    <div>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+
+<div class="hero">
+
+    <div>
+        <div class="tag">✦ DEVELOPER & DIGITAL CREATOR</div>
+
+        <h1>
+            Hey, I'm<br>
+            <span class="gradient">Ayush.</span>
+        </h1>
+
+        <p>
+            A passionate developer interested in building
+            multiplayer roleplay projects, modern websites,
+            Discord bots and creative digital experiences.
+            Turning ideas into reality through technology.
+        </p>
+
+        <div class="buttons">
+            <a href="#projects" class="btn primary">
+                Explore Projects ↗
+            </a>
+
+            <a href="#contact" class="btn">
+                Contact Me
+            </a>
+        </div>
+    </div>
+
+    <div class="profile">
+        <h2>A.</h2>
+    </div>
+
 </div>
 
-<span class="badge">Official Beta — Coming Soon</span>
-      <p class="project-note">Currently part of the CityRazX project team as an Assistant Project Curator. The official beta launch is coming soon. More project updates will be shared here.</p>
-    </section>
+<!-- ABOUT -->
 
-    <section id="contact">
-      <div class="section-label">04 / Contact</div>
-      <h2>Let's connect.</h2>
-      <div class="contact">
-        <h3>Have an idea or want to connect?</h3>
-        <p>I'm always interested in creative projects, development and meeting people from the community.</p>
-        <!-- Replace the # links below with your real profiles before publishing. -->
-        <div class="actions"><a class="btn primary" href="mailto:your-ayushedgar@gmail.com">Email me ↗</a><a class="btn" href="https://github.com/ayushedgar-source"  rel="noopener">GitHub ↗</a><a class="btn" href="#" target="_blank"<div>
-  <small>Project Team · CityRazX RP</small>
-  <strong>Assistant Project Curator</strong>
+<section id="about">
+
+    <div class="label">01 / ABOUT ME</div>
+
+    <h2 class="section-title">Who Am I?</h2>
+
+    <p class="description">
+        I'm Ayush, a developer and digital creator focused on
+        SAMP / CRMP development, website development and
+        Discord bot development.
+
+        I enjoy exploring new technologies, developing
+        independent projects and creating useful digital
+        experiences for online communities.
+    </p>
+
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills">
+
+    <div class="label">02 / EXPERTISE</div>
+
+    <h2 class="section-title">What I Do.</h2>
+
+    <p class="description">
+        My development interests and areas of work.
+    </p>
+
+    <div class="grid">
+
+        <div class="card">
+            <div class="icon">🎮</div>
+            <h3>SAMP / CRMP Development</h3>
+            <p>
+                Multiplayer roleplay projects,
+                server concepts and gameplay systems.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">💻</div>
+            <h3>Website Development</h3>
+            <p>
+                Modern responsive websites,
+                stylish interfaces and interactive designs.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🤖</div>
+            <h3>Discord Bot Development</h3>
+            <p>
+                Custom Discord bots, moderation systems,
+                automation and community tools.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🚀</div>
+            <h3>Small Projects</h3>
+            <p>
+                Independent projects, creative experiments
+                and new digital ideas.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects">
+
+    <div class="label">03 / CURRENT PROJECT</div>
+
+    <h2 class="section-title">What I'm Working On.</h2>
+
+    <div class="project">
+
+        <small>PROJECT TEAM · CITYRAZX RP</small>
+
+        <h3>CityRazX RP</h3>
+
+        <div class="position">
+            Assistant Project Curator
+        </div>
+
+        <span class="badge">
+            ● Official Beta Launching Soon
+        </span>
+
+        <p>
+            Currently working with the CityRazX RP project team
+            as an Assistant Project Curator.
+
+            The official beta launch is coming soon.
+            More exciting updates and developments are on the way.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+    <div class="label">04 / GET IN TOUCH</div>
+
+    <h2 class="section-title">Let's Connect.</h2>
+
+    <div class="contact">
+
+        <h3>Have an idea? Let's connect.</h3>
+
+        <p>
+            Interested in development, creative projects
+            or collaborations? Feel free to contact me.
+        </p>
+
+        <div class="buttons">
+
+            <a href="mailto:ayushedgar@gmail.com"
+               class="btn primary">
+                ✉ Email Me
+            </a>
+
+            <a href="https://github.com/ayushedgar-source"
+               target="_blank"
+               class="btn">
+                GitHub ↗
+            </a>
+
+            <button onclick="copyDiscord()" class="btn">
+                Discord: edgar_ayush
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <span>
+        © <span id="year"></span> Ayush. All Rights Reserved.
+    </span>
+
+    <span>
+        Designed & Developed by Ayush.
+    </span>
+
+</footer>
+
 </div>
 
-<span class="badge">Official Beta — Coming Soon</span> rel="edgar_ayush">Discord ↗</a></div>
-      </div>
-    </section>
+<script>
 
-    <footer><span>© <span id="year"></span> Ayush. All rights reserved.</span><span>Designed with purpose. Built with passion.</span></footer>
-  </div>
-  <script>document.getElementById('year').textContent=new Date().getFullYear();document.querySelectorAll('.navlinks a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navlinks').classList.remove('open')));</script>
+document.getElementById("year").textContent =
+new Date().getFullYear();
+
+function copyDiscord() {
+
+    navigator.clipboard.writeText("edgar_ayush")
+    .then(() => {
+        alert("Discord username copied: edgar_ayush");
+    })
+    .catch(() => {
+        alert("Discord: edgar_ayush");
+    });
+
+}
+
+</script>
+
 </body>
-</html>
+  </html>
