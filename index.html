@@ -1,15 +1,69 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#08090d">
-<meta name="google-site-verification" content="ngFr2-gbRKrkdT0o1gieTmwgKT8nFeTaMqcAV-zbvjE" />
-<title>Ayush | Developer Portfolio</title>
 
+<meta name="theme-color" content="#08090d">
+
+<!-- GOOGLE VERIFICATION -->
+<meta name="google-site-verification" content="ngFr2-gbRKrkdT0o1gieTmwgKT8nFeTaMqcAV-zbvjE">
+
+<!-- SEO -->
+<title>Ayush Barman | Developer | Websites, Apps & Discord Bots</title>
+
+<meta name="description" content="Ayush Barman is a developer and digital creator building modern websites, Android applications, Discord bots and multiplayer roleplay projects. Explore his portfolio and projects.">
+
+<meta name="author" content="Ayush Barman">
+<meta name="robots" content="index, follow">
+<meta name="googlebot" content="index, follow">
+
+<meta name="keywords" content="Ayush Barman, Ayush Barman Developer, Web Developer, Android App Developer, Discord Bot Developer, SAMP Developer, CRMP Developer">
+
+<link rel="canonical" href="https://ayushedgar-source.github.io/ayush-portfolio/">
+
+<!-- OPEN GRAPH -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ayush Barman | Developer Portfolio">
+<meta property="og:description" content="Explore the portfolio of Ayush Barman — Developer specializing in websites, Android apps, Discord bots and digital projects.">
+<meta property="og:url" content="https://ayushedgar-source.github.io/ayush-portfolio/">
+<meta property="og:site_name" content="Ayush Barman">
+
+<!-- TWITTER -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Ayush Barman | Developer">
+<meta name="twitter:description" content="Websites, Android Applications, Discord Bots and Digital Projects.">
+
+<!-- GOOGLE PERSON STRUCTURED DATA -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Ayush Barman",
+  "url": "https://ayushedgar-source.github.io/ayush-portfolio/",
+  "jobTitle": "Developer",
+  "description": "Developer and digital creator interested in website development, Android applications, Discord bots and multiplayer roleplay projects.",
+  "email": "ayushedgar@gmail.com",
+  "sameAs": [
+    "https://github.com/ayushedgar-source"
+  ],
+  "knowsAbout": [
+    "Website Development",
+    "Android App Development",
+    "Discord Bot Development",
+    "SAMP Development",
+    "CRMP Development",
+    "Digital Projects"
+  ]
+}
+</script>
+
+<!-- FONTS -->
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
+
 * {
     margin: 0;
     padding: 0;
@@ -98,15 +152,16 @@ nav a:hover {
 
 .hero h1 {
     font-family: 'Space Grotesk';
-    font-size: clamp(65px, 10vw, 100px);
-    line-height: 1;
-    letter-spacing: -5px;
+    font-size: clamp(55px, 10vw, 90px);
+    line-height: 1.05;
+    letter-spacing: -4px;
     margin: 25px 0;
 }
 
 .gradient {
     background: linear-gradient(100deg, #ff365d, #b35dff, #3987ff);
     -webkit-background-clip: text;
+    background-clip: text;
     color: transparent;
 }
 
@@ -152,6 +207,7 @@ nav a:hover {
 .profile {
     width: 330px;
     height: 330px;
+    flex-shrink: 0;
     border-radius: 30px;
     display: flex;
     align-items: center;
@@ -167,6 +223,7 @@ nav a:hover {
     font-family: 'Space Grotesk';
     background: linear-gradient(130deg, #ff365d, #b35dff, #3987ff);
     -webkit-background-clip: text;
+    background-clip: text;
     color: transparent;
 }
 
@@ -316,6 +373,8 @@ footer {
     gap: 15px;
 }
 
+/* MOBILE */
+
 @media(max-width:750px) {
 
     .hero {
@@ -341,6 +400,11 @@ footer {
         font-size: 32px;
     }
 
+    nav {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
     nav a {
         margin-left: 8px;
         font-size: 11px;
@@ -350,7 +414,9 @@ footer {
         flex-direction: column;
     }
 }
+
 </style>
+
 </head>
 
 <body>
@@ -360,6 +426,7 @@ footer {
 <!-- NAVBAR -->
 
 <nav>
+
     <div class="logo">AYUSH<span>.</span></div>
 
     <div>
@@ -368,28 +435,36 @@ footer {
         <a href="#projects">Projects</a>
         <a href="#contact">Contact</a>
     </div>
+
 </nav>
+
+<main>
 
 <!-- HERO -->
 
-<div class="hero">
+<header class="hero">
 
     <div>
-        <div class="tag">✦ DEVELOPER & DIGITAL CREATOR</div>
+
+        <div class="tag">
+            ✦ DEVELOPER & DIGITAL CREATOR
+        </div>
 
         <h1>
             Hey, I'm<br>
-            <span class="gradient">Ayush.</span>
+            <span class="gradient">Ayush Barman.</span>
         </h1>
 
         <p>
-            A passionate developer interested in building
-            multiplayer roleplay projects, modern websites,
-            Discord bots and creative digital experiences.
-            Turning ideas into reality through technology.
+            I'm Ayush Barman, a developer and digital creator
+            interested in building modern websites, Android
+            applications, Discord bots and multiplayer roleplay
+            projects. I enjoy turning creative ideas into
+            useful digital experiences through technology.
         </p>
 
         <div class="buttons">
+
             <a href="#projects" class="btn primary">
                 Explore Projects ↗
             </a>
@@ -397,14 +472,18 @@ footer {
             <a href="#contact" class="btn">
                 Contact Me
             </a>
+
         </div>
+
     </div>
 
-    <div class="profile">
+    <div class="profile" aria-label="Ayush Barman profile symbol">
+
         <h2>A.</h2>
+
     </div>
 
-</div>
+</header>
 
 <!-- ABOUT -->
 
@@ -412,12 +491,14 @@ footer {
 
     <div class="label">01 / ABOUT ME</div>
 
-    <h2 class="section-title">Who Am I?</h2>
+    <h2 class="section-title">
+        Who Am I?
+    </h2>
 
     <p class="description">
-        I'm Ayush, a developer and digital creator focused on
-        SAMP / CRMP development, website development and
-        Discord bot development.
+        I'm Ayush Barman, a developer and digital creator
+        focused on website development, Android applications,
+        Discord bot development and SAMP / CRMP projects.
 
         I enjoy exploring new technologies, developing
         independent projects and creating useful digital
@@ -432,7 +513,9 @@ footer {
 
     <div class="label">02 / EXPERTISE</div>
 
-    <h2 class="section-title">What I Do.</h2>
+    <h2 class="section-title">
+        What I Do.
+    </h2>
 
     <p class="description">
         My development interests and areas of work.
@@ -440,41 +523,57 @@ footer {
 
     <div class="grid">
 
-        <div class="card">
+        <article class="card">
+
             <div class="icon">🎮</div>
+
             <h3>SAMP / CRMP Development</h3>
+
             <p>
                 Multiplayer roleplay projects,
                 server concepts and gameplay systems.
             </p>
-        </div>
 
-        <div class="card">
+        </article>
+
+        <article class="card">
+
             <div class="icon">💻</div>
+
             <h3>Website Development</h3>
+
             <p>
                 Modern responsive websites,
                 stylish interfaces and interactive designs.
             </p>
-        </div>
 
-        <div class="card">
+        </article>
+
+        <article class="card">
+
             <div class="icon">🤖</div>
+
             <h3>Discord Bot Development</h3>
+
             <p>
                 Custom Discord bots, moderation systems,
                 automation and community tools.
             </p>
-        </div>
 
-        <div class="card">
-            <div class="icon">🚀</div>
-            <h3>Small Projects</h3>
+        </article>
+
+        <article class="card">
+
+            <div class="icon">📱</div>
+
+            <h3>Android App Development</h3>
+
             <p>
-                Independent projects, creative experiments
-                and new digital ideas.
+                Android-focused applications,
+                digital tools and creative app projects.
             </p>
-        </div>
+
+        </article>
 
     </div>
 
@@ -486,9 +585,11 @@ footer {
 
     <div class="label">03 / CURRENT PROJECT</div>
 
-    <h2 class="section-title">What I'm Working On.</h2>
+    <h2 class="section-title">
+        What I'm Working On.
+    </h2>
 
-    <div class="project">
+    <article class="project">
 
         <small>PROJECT TEAM · CITYRAZX RP</small>
 
@@ -510,7 +611,7 @@ footer {
             More exciting updates and developments are on the way.
         </p>
 
-    </div>
+    </article>
 
 </section>
 
@@ -520,7 +621,9 @@ footer {
 
     <div class="label">04 / GET IN TOUCH</div>
 
-    <h2 class="section-title">Let's Connect.</h2>
+    <h2 class="section-title">
+        Let's Connect.
+    </h2>
 
     <div class="contact">
 
@@ -540,6 +643,7 @@ footer {
 
             <a href="https://github.com/ayushedgar-source"
                target="_blank"
+               rel="noopener noreferrer"
                class="btn">
                 GitHub ↗
             </a>
@@ -554,16 +658,18 @@ footer {
 
 </section>
 
+</main>
+
 <!-- FOOTER -->
 
 <footer>
 
     <span>
-        © <span id="year"></span> Ayush. All Rights Reserved.
+        © <span id="year"></span> Ayush Barman. All Rights Reserved.
     </span>
 
     <span>
-        Designed & Developed by Ayush.
+        Designed & Developed by Ayush Barman.
     </span>
 
 </footer>
@@ -590,4 +696,4 @@ function copyDiscord() {
 </script>
 
 </body>
-  </html>
+</html>
